@@ -1,6 +1,10 @@
 name: github-actions
 run-name: ${{ github.actor }} is learning GitHub Actions
-on: [push]
+on: 
+  push:
+    branches: [ main ]
+  #pull_request:
+    #branches: [ main ]
 jobs:
   check-bats-version:
     runs-on: ubuntu-latest
@@ -11,3 +15,13 @@ jobs:
           node-version: '20'
       - run: npm install -g bats
       - run: bats -v
+      
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello world
+        id: hello-world
+        run: |
+          hello_world="Hello world"
+          echo "value=${hello_world}" >> $GITHUB_OUTPUT
+          echo $hello_world
