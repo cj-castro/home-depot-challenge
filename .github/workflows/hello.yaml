@@ -1,0 +1,18 @@
+name: hello-actions
+# push, pull_request, workflow_dispatch, repository_dispatch, and schedule, among others.
+on: 
+  push:
+    branches: [ main ]
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18,20]
+    steps:
+      - name: test
+        id: hello-world
+        run: |
+          hello_world="Hello world"
+          echo "value=${hello_world}" >> $GITHUB_OUTPUT
+          echo $hello_world

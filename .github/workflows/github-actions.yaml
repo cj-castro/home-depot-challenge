@@ -1,5 +1,6 @@
 name: github-actions
 run-name: ${{ github.actor }} is learning GitHub Actions
+# push, pull_request, workflow_dispatch, repository_dispatch, and schedule, among others. In this course, we'll primarily focus on the push and pull_request triggers.
 on: 
   push:
     branches: [ main ]
@@ -15,7 +16,7 @@ jobs:
           node-version: '20'
       - run: npm install -g bats
       - run: bats -v
-      
+
   hello-world:
     runs-on: ubuntu-latest
     steps:
